@@ -13,11 +13,11 @@ class Aktualizace
 
   # Orchestrates download and processing of RUIAN VFR files from the CUZK directory service.
   #
-  # New workflow (monthly full snapshots):
-  #   - CUZK no longer provides daily incremental diffs; every file is a full state (TypDavky: Plna).
-  #   - Files are fetched from https://services.cuzk.gov.cz/vfr/YYYYMM/
-  #   - When the DB is empty: fetch only the latest available month (ST_UKSH + OB_UKSH for all municipalities).
-  #   - When the DB has data: fetch all months newer than the last processed Hlavicka.datum.
+  # Workflow (monthly full snapshots):
+  #   - CUZK publishes monthly full-state snapshots at https://services.cuzk.gov.cz/vfr/YYYYMM/
+  #   - Every file has TypDavky: Plna — no incremental diffs exist.
+  #   - Always fetches only the latest available month (~6260 OB_UKSH + 2 ST_* files).
+  #   - Previous months are older snapshots of the same data; skipping them is intentional.
   #
   # dry_run: when true, the method downloads files and parses XML but rolls back all DB changes.
   #          Use for smoke-testing schema compatibility without touching production data.
@@ -25,19 +25,17 @@ class Aktualizace
   # Usage:
   #   Aktualizace.aktualizuj              # full run
   #   Aktualizace.aktualizuj(dry_run: true)
-  def self.aktualizuj(dry_run: false) # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
-    posledni_aktualizace = Typ::Hlavicka.order('datum DESC').first
-
+  def self.aktualizuj(dry_run: false) # rubocop:disable Metrics/MethodLength
     vf = Aktualizace::VymennyFormat.new
-    vf.od_data(posledni_aktualizace.datum.to_date) if posledni_aktualizace.present?
-
     odkazy_souboru = vf.vrat_seznam_linku
 
     delay = Nastaveni::Aktualizace::REQUEST_DELAY_SECONDS
     celkem = odkazy_souboru.size
-    odhadnute_minuty = (celkem * delay / 60.0).round(1)
+    celkove_sekundy = celkem * delay
+    hodiny = (celkove_sekundy / 3600).floor
+    minuty = ((celkove_sekundy % 3600) / 60).ceil
     puts "[Aktualizace] Nalezeno #{celkem} souboru ke stazeni, " \
-         "odhadovana doba: #{odhadnute_minuty} min (pri #{delay}s/req)"
+         "odhadovana doba: #{hodiny}h #{minuty}min (pri #{delay}s/req)"
 
     Aktualizace::VymennyFormat.stahni_soubory_seznam(Nastaveni::Aktualizace.dir, odkazy_souboru, delay: delay)
 
