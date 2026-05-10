@@ -21,7 +21,7 @@ module Adresy2
 
     config.autoload_lib(ignore: %w[assets tasks templates])
 
-    config.active_record.schema_format = :sql
+    config.active_record.schema_format = :ruby
 
     config.time_zone = "Prague"
     config.i18n.default_locale = :cs
