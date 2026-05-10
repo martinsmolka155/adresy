@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'ox'
+require 'zip'
 # trida pro aktualizaci adres
 class Aktualizace
   # konstruktor, vypne pripadne logovani a z inicializuje promenne
