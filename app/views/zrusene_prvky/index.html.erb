@@ -1,0 +1,52 @@
+<div class="zp-page">
+  <div class="zp-page__header">
+    <h1 class="zp-page__title">Zrušené prvky</h1>
+    <%= link_to "Přidat záznam", new_zruseny_prvek_path, class: "btn-primary" %>
+  </div>
+
+  <% if @zrusene_prvky.any? %>
+    <div class="zp-table-wrap">
+      <table class="zp-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Typ prvku</th>
+            <th>ID prvku</th>
+            <th>Datum zrušení</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @zrusene_prvky.each do |zp| %>
+            <tr>
+              <td class="zp-mono"><%= zp.id %></td>
+              <td><span class="zp-badge"><%= zp.typ_prvku.presence || "—" %></span></td>
+              <td class="zp-mono"><%= zp.id_prvku %></td>
+              <td class="zp-date"><%= zp.datum_zruseni&.strftime("%-d.%-m.%Y") %></td>
+              <td class="zp-actions">
+                <%= link_to "Detail", zruseny_prvek_path(zp) %>
+                <%= link_to "Upravit", edit_zruseny_prvek_path(zp) %>
+                <%= button_to "Smazat", zruseny_prvek_path(zp), method: :delete,
+                    form: { data: { turbo_confirm: "Opravdu smazat?" } } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+
+      <% if @zrusene_prvky.respond_to?(:total_pages) && @zrusene_prvky.total_pages > 1 %>
+        <div class="zp-pagination">
+          <%= paginate @zrusene_prvky %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="zp-table-wrap">
+      <div class="zp-empty">
+        <p class="zp-empty__title">Žádné zrušené prvky</p>
+        <p class="zp-empty__sub">Zatím nebyla zaznamenána žádná zrušení prvků RUIAN.</p>
+        <%= link_to "Přidat záznam ručně", new_zruseny_prvek_path, class: "btn-primary" %>
+      </div>
+    </div>
+  <% end %>
+</div>

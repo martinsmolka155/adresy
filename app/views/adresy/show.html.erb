@@ -1,0 +1,58 @@
+<h2>Adresa s kódem :<%= @adresa.kod_adresy %></h2><br/>
+<% if @adresa.blank? %>
+    Neuvedena nebo zadána špatně.<br/>
+<% else %>
+    <table>
+      <tr>
+        <th>Položka</th>
+        <th>Hodnota</th>
+        <th>Kód</th>
+      </tr>
+      <tr>
+        <td>Kraj:</td>
+        <td><%= @adresa.kraj %></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Okres:</td>
+        <td><%= @adresa.okres %></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Obec:</td>
+        <td><%= @adresa.obec %></td>
+        <td><%= @adresa.kod_obce %></td>
+      </tr>
+      <tr>
+        <td>Část obce:</td>
+        <td><%= @adresa.cast_obce %></td>
+        <td><%= @adresa.kod_casti_obce %></td>
+      </tr>
+      <tr>
+        <td>PSČ:</td>
+        <td><%= @adresa.psc %></td>
+      </tr>
+      <tr>
+        <td>Ulice:</td>
+        <td><%= @adresa.ulice %></td>
+        <td><%= @adresa.kod_ulice %></td>
+      </tr>
+      <tr>
+        <td>Číslo popisné:</td>
+        <td><%= @adresa.cislo_popisne %></td>
+      </tr>
+      <tr>
+        <td>Číslo orientační:</td>
+        <td><%= @adresa.cislo_orientacni %></td>
+      </tr>
+      <tr>
+        <td>Číslo evidenční:</td>
+        <td><%= @adresa.cislo_evidencni %></td>
+      </tr>
+      <tr>
+        <td>Kód adresy:</td>
+        <td></td>
+        <td><%= @adresa.kod_adresy %></td>
+      </tr>
+    </table>
+<% end %>

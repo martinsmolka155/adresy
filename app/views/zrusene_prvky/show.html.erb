@@ -1,0 +1,34 @@
+<div class="zp-page">
+  <div class="zp-page__header">
+    <h1 class="zp-page__title">Zrušený prvek</h1>
+    <%= link_to "← Zpět na seznam", zrusene_prvky_path, class: "zp-back" %>
+  </div>
+
+  <div class="zp-detail">
+    <div class="zp-detail__row">
+      <span class="zp-detail__label">ID záznamu</span>
+      <span class="zp-detail__value zp-mono"><%= @zruseny_prvek.id %></span>
+    </div>
+    <div class="zp-detail__row">
+      <span class="zp-detail__label">Typ prvku</span>
+      <span class="zp-detail__value">
+        <span class="zp-badge"><%= @zruseny_prvek.typ_prvku.presence || "—" %></span>
+      </span>
+    </div>
+    <div class="zp-detail__row">
+      <span class="zp-detail__label">ID prvku</span>
+      <span class="zp-detail__value zp-mono"><%= @zruseny_prvek.id_prvku %></span>
+    </div>
+    <div class="zp-detail__row">
+      <span class="zp-detail__label">Datum zrušení</span>
+      <span class="zp-detail__value zp-date"><%= @zruseny_prvek.datum_zruseni&.strftime("%-d.%-m.%Y") %></span>
+    </div>
+  </div>
+
+  <div style="margin-top: var(--space-lg, 1.75rem); display: flex; gap: 0.75rem;">
+    <%= link_to "Upravit", edit_zruseny_prvek_path(@zruseny_prvek), class: "btn-primary" %>
+    <%= button_to "Smazat", zruseny_prvek_path(@zruseny_prvek), method: :delete,
+        form: { data: { turbo_confirm: "Opravdu smazat?" } },
+        class: "btn-primary" %>
+  </div>
+</div>

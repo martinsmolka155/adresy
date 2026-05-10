@@ -1,0 +1,44 @@
+<div class="uvod">
+  <header class="uvod__hero">
+    <h1>Adresy 2</h1>
+    <p class="uvod__lead">
+      Webová aplikace nad daty <abbr title="Registr územní identifikace, adres a nemovitostí">RUIAN</abbr> &mdash;
+      našeptávání adres, parcel a katastrálních území, vyhledávání na mapě a evidence zrušených prvků.
+    </p>
+  </header>
+
+  <section class="uvod__features">
+    <h2>Co aplikace umí</h2>
+    <ul class="uvod__feature-list">
+      <li>
+        <h3>Adresy</h3>
+        <p>Našeptávač adres s kontrolou proti databázi RUIAN, detail adresy a zobrazení na mapě.</p>
+        <%= link_to "Otevřít adresy", adresy_path, class: "uvod__link" %>
+      </li>
+      <li>
+        <h3>Parcely</h3>
+        <p>Vyhledávání parcel podle katastrálního území a čísla parcely, validace existence parcely.</p>
+        <%= link_to "Otevřít parcely", parcely_path, class: "uvod__link" %>
+      </li>
+      <li>
+        <h3>Katastrální území</h3>
+        <p>Našeptávač a validátor katastrálních území s vazbou na obec a okres.</p>
+        <%= link_to "Otevřít katastrální území", katastralni_uzemi_index_path, class: "uvod__link" %>
+      </li>
+      <li>
+        <h3>Zrušené prvky</h3>
+        <p>Načítání a prohlížení zrušených prvků RUIAN podle data změny.</p>
+        <%= link_to "Otevřít zrušené prvky", zrusene_prvky_path, class: "uvod__link" %>
+      </li>
+    </ul>
+  </section>
+
+  <section class="uvod__demo">
+    <h2>Testovací formuláře</h2>
+    <p>
+      Ukázka našeptávačů adresy a parcely v jednom formuláři &mdash; vhodné pro rychlé ověření,
+      že integrace funguje proti aktuálním datům.
+    </p>
+    <%= link_to "Spustit testovací formuláře", "/adresy/autocompleter_test", class: "uvod__link uvod__link--demo" %>
+  </section>
+</div>

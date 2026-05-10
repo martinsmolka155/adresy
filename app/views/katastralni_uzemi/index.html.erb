@@ -1,0 +1,46 @@
+<div class="ku-page">
+  <div class="ku-page__header">
+    <div>
+      <h1 class="ku-page__title">Katastrální území</h1>
+      <p class="ku-page__lead">Seznam katastrálních území z registru RUIAN (max. 50 záznamů)</p>
+    </div>
+  </div>
+
+  <% if @katastralni_uzemi.present? %>
+    <div class="dt-wrap">
+      <table class="dt-table">
+        <thead>
+          <tr>
+            <th>Kód</th>
+            <th>Název</th>
+            <th>Platí od</th>
+            <th>Stav</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @katastralni_uzemi.each do |ku| %>
+            <tr>
+              <td class="dt-mono"><%= ku.kod %></td>
+              <td><%= ku.nazev.presence || "—" %></td>
+              <td class="dt-date"><%= ku.plati_od&.strftime("%-d.%-m.%Y") || "—" %></td>
+              <td>
+                <% if ku.nespravny %>
+                  <span class="dt-badge dt-badge--warn">Nesprávný</span>
+                <% else %>
+                  <span class="ku-ok">Platný</span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="dt-wrap">
+      <div class="dt-empty">
+        <p class="dt-empty__title">Žádná katastrální území</p>
+        <p class="dt-empty__sub">Data z RUIAN nejsou k dispozici nebo nebyla načtena.</p>
+      </div>
+    </div>
+  <% end %>
+</div>

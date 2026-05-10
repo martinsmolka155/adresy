@@ -1,0 +1,58 @@
+<div class="test-page">
+
+  <h2>Testovací formulář adresy</h2>
+  <div class="test-section">
+    <%= form_tag '/adresy/autocompleter_test', id: 'form' do %>
+      <span class="test-section__label">Adresa č. 2</span>
+      <%= vloz_adresu_jq3("testovaci_adresa") %>
+
+      <div class="test-result">
+        <p class="test-result__heading">Přednastavená adresa</p>
+        <% if @testovaci_adresa.blank? %>
+          <p class="test-result__empty">Neuvedena nebo zadána špatně.</p>
+        <% else %>
+          <table class="test-result__table">
+            <tr><td>Kraj:</td>              <td><%= @testovaci_adresa.kraj %></td></tr>
+            <tr><td>Okres:</td>             <td><%= @testovaci_adresa.okres %></td></tr>
+            <tr><td>Obec:</td>              <td><%= @testovaci_adresa.obec %></td></tr>
+            <tr><td>Část obce:</td>         <td><%= @testovaci_adresa.cast_obce %></td></tr>
+            <tr><td>PSČ:</td>               <td><%= @testovaci_adresa.psc %></td></tr>
+            <tr><td>Ulice:</td>             <td><%= @testovaci_adresa.ulice %></td></tr>
+            <tr><td>Číslo popisné:</td>     <td><%= @testovaci_adresa.cislo_popisne %></td></tr>
+            <tr><td>Číslo orientační:</td>  <td><%= @testovaci_adresa.cislo_orientacni %></td></tr>
+            <tr><td>Číslo evidenční:</td>   <td><%= @testovaci_adresa.cislo_evidencni %></td></tr>
+            <tr><td>Kód adresy:</td>        <td><%= @testovaci_adresa.kod_adresy %></td></tr>
+          </table>
+        <% end %>
+      </div>
+
+      <%= submit_tag "Odeslat adresy" %>
+    <% end %>
+  </div>
+
+
+  <h2>Testovací formulář parcely</h2>
+  <div class="test-section">
+    <%= form_tag '/adresy/autocompleter_test' do %>
+      <span class="test-section__label">Parcela</span>
+      <%= vloz_parcelu_jq("testovaci_parcela") %>
+
+      <div class="test-result">
+        <p class="test-result__heading">Přednastavená parcela</p>
+        <% if @testovaci_parcela.blank? %>
+          <p class="test-result__empty">Neuvedena nebo zadána špatně.</p>
+        <% else %>
+          <table class="test-result__table">
+            <tr><td>Kat. území obce:</td> <td><%= @testovaci_parcela.katastralni_uzemi.obec.nazev %></td></tr>
+            <tr><td>Číslo parcely:</td>   <td><%= @testovaci_parcela.kmenove_cislo.to_s + (@testovaci_parcela.poddeleni_cisla.to_s.blank? ? "" : "/" + @testovaci_parcela.poddeleni_cisla.to_s) %></td></tr>
+            <tr><td>Výměra:</td>          <td><%= @testovaci_parcela.vymera_parcely %></td></tr>
+            <tr><td>Parcela id:</td>      <td><%= @testovaci_parcela.id %></td></tr>
+          </table>
+        <% end %>
+      </div>
+
+      <%= submit_tag "Odeslat parcely" %>
+    <% end %>
+  </div>
+
+</div>

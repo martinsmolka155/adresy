@@ -1,0 +1,22 @@
+<div class="test-section">
+  <%= form_tag parcely_path, id: 'form-parcela' do %>
+    <span class="test-section__label">Parcela</span>
+    <%= vloz_parcelu_jq("testovaci_parcela") %>
+
+    <div class="test-result">
+      <p class="test-result__heading">Přednastavená parcela</p>
+      <% if @testovaci_parcela.blank? %>
+        <p class="test-result__empty">Neuvedena nebo zadána špatně.</p>
+      <% else %>
+        <table class="test-result__table">
+          <tr><td>Kat. území obce:</td> <td><%= @testovaci_parcela.katastralni_uzemi.obec.nazev %></td></tr>
+          <tr><td>Číslo parcely:</td>   <td><%= @testovaci_parcela.kmenove_cislo.to_s + (@testovaci_parcela.poddeleni_cisla.to_s.blank? ? "" : "/" + @testovaci_parcela.poddeleni_cisla.to_s) %></td></tr>
+          <tr><td>Výměra:</td>          <td><%= @testovaci_parcela.vymera_parcely %></td></tr>
+          <tr><td>Parcela id:</td>      <td><%= @testovaci_parcela.id %></td></tr>
+        </table>
+      <% end %>
+    </div>
+
+    <%= submit_tag "Vyhledat" %>
+  <% end %>
+</div>

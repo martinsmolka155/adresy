@@ -1,0 +1,27 @@
+<div class="zp-page">
+  <div class="zp-page__header">
+    <h1 class="zp-page__title">Upravit zrušený prvek</h1>
+    <%= link_to "← Zpět na detail", zruseny_prvek_path(@zruseny_prvek), class: "zp-back" %>
+  </div>
+
+  <%= form_for @zruseny_prvek do |f| %>
+    <div class="zp-form-card">
+      <div class="zp-form__field">
+        <%= f.label :typ_prvku, "Typ prvku" %>
+        <%= f.text_field :typ_prvku, placeholder: "např. AM, PA, SO" %>
+      </div>
+      <div class="zp-form__field">
+        <%= f.label :id_prvku, "ID prvku" %>
+        <%= f.text_field :id_prvku, placeholder: "numerický identifikátor" %>
+      </div>
+      <div class="zp-form__field">
+        <%= f.label :datum_zruseni, "Datum zrušení" %>
+        <%= f.text_field :datum_zruseni, placeholder: "YYYY-MM-DD" %>
+      </div>
+      <div class="zp-form__actions">
+        <%= f.submit "Uložit změny", class: "btn-primary" %>
+        <%= link_to "Zrušit", zruseny_prvek_path(@zruseny_prvek), class: "zp-back" %>
+      </div>
+    </div>
+  <% end %>
+</div>

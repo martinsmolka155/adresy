@@ -1,0 +1,54 @@
+<%# Section 1: Quick search — single input with live autocomplete %>
+<div class="test-section">
+  <%= form_tag adresy_path, id: 'form-quick' do %>
+    <span class="test-section__label">Rychlé vyhledávání</span>
+    <p class="test-section__lead">Začněte psát adresu. Najdeme ji za vás.</p>
+    <div class="address-search" data-search-url="<%= vyhledavani_adresy_path(format: :json) %>">
+      <input type="text"
+             id="address-search-input"
+             class="address-search__input"
+             autocomplete="off"
+             placeholder="Začněte psát adresu, např. Václavské náměstí 1, Praha"
+             aria-label="Vyhledat adresu"
+             aria-autocomplete="list"
+             aria-controls="address-search-dropdown"
+             aria-expanded="false" />
+      <input type="hidden" name="testovaci_adresa[kod]" id="testovaci_adresa_kod" />
+      <ul class="address-search__dropdown"
+          id="address-search-dropdown"
+          role="listbox"
+          aria-label="Navrhované adresy"
+          hidden></ul>
+    </div>
+    <%= submit_tag "Vyhledat" %>
+  <% end %>
+</div>
+
+<%# Section 2: Precise search — 3-level hierarchical jQuery autocompleter %>
+<div class="test-section">
+  <%= form_tag adresy_path, id: 'form-precise' do %>
+    <span class="test-section__label">Přesné vyhledávání</span>
+    <p class="test-section__lead">Zadejte obec, ulici a číslo postupně. Vhodné pro nejednoznačné adresy.</p>
+    <%= vloz_adresu_jq3("testovaci_adresa_presne") %>
+    <%= submit_tag "Vyhledat" %>
+  <% end %>
+</div>
+
+<%# Shared result card — shown only when either form resolved an address %>
+<% if @testovaci_adresa.present? %>
+  <div class="test-result">
+    <p class="test-result__heading">Přednastavená adresa</p>
+    <table class="test-result__table">
+      <tr><td>Kraj:</td>              <td><%= @testovaci_adresa.kraj %></td></tr>
+      <tr><td>Okres:</td>             <td><%= @testovaci_adresa.okres %></td></tr>
+      <tr><td>Obec:</td>              <td><%= @testovaci_adresa.obec %></td></tr>
+      <tr><td>Část obce:</td>         <td><%= @testovaci_adresa.cast_obce %></td></tr>
+      <tr><td>PSČ:</td>               <td><%= @testovaci_adresa.psc %></td></tr>
+      <tr><td>Ulice:</td>             <td><%= @testovaci_adresa.ulice %></td></tr>
+      <tr><td>Číslo popisné:</td>     <td><%= @testovaci_adresa.cislo_popisne %></td></tr>
+      <tr><td>Číslo orientační:</td>  <td><%= @testovaci_adresa.cislo_orientacni %></td></tr>
+      <tr><td>Číslo evidenční:</td>   <td><%= @testovaci_adresa.cislo_evidencni %></td></tr>
+      <tr><td>Kód adresy:</td>        <td><%= @testovaci_adresa.kod_adresy %></td></tr>
+    </table>
+  </div>
+<% end %>

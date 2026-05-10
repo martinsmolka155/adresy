@@ -1,0 +1,27 @@
+<%%= form_for(@<%= singular_table_name %>) do |f| %>
+  <%% if @<%= singular_table_name %>.errors.any? %>
+    <div id="error_explanation">
+      <h2><%%=
+        I18n.t("errors.messages.not_saved",
+        :count =>  @<%= singular_table_name %>.errors.count,
+        :resource =>  @<%= singular_table_name %>.class.model_name.human.downcase) %>
+      </h2>
+
+      <ul>
+      <%% @<%= singular_table_name %>.errors.full_messages.each do |msg| %>
+        <li><%%= msg %></li>
+      <%% end %>
+      </ul>
+    </div>
+  <%% end %>
+
+<% attributes.each do |attribute| -%>
+  <div class="field">
+    <%%= f.label :<%= attribute.name %> %><br />
+    <%%= f.<%= attribute.field_type %> :<%= attribute.name %> %>
+  </div>
+<% end -%>
+  <div class="actions">
+    <%%= f.submit (@<%= singular_table_name %>.new_record? ? t("create") : t("update")) %>
+  </div>
+<%% end %>

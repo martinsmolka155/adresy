@@ -1,0 +1,80 @@
+/* seznam nabizenych moznosti (autocopleter) */
+div.adresy_autocompleter2 {
+    background: #ffffff;
+    z-index: 2;
+    position: absolute;
+    max-height: 320px;
+    min-width: 100px;
+    overflow: auto;
+    overflow: -moz-scrollbars-vertical;
+    #overflow: auto;
+    border: 1px solid black;
+}
+
+div.adresy_autocompleter2 .odkaz_vice {
+    position: relative;
+    top: 0px;
+    background: #cccccc;
+}
+
+div.adresy_autocompleter2 ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+div.adresy_autocompleter2 ul li {
+    margin: 0;
+    padding: 0;
+}
+
+div.adresy_autocompleter2 ul li.selected {
+    background-color: #ccccff;
+}
+
+/* podbarveni tabulky pokud neni adresa zadana spravne a nebo neni kompletni */
+table.adresy_autocompleter2_error{
+    background-color: transparent;
+    border: 0;
+}
+
+/* podbarveni tabulky pokud je adresa zadana dobre */
+table.adresy_autocompleter2_ok {
+    background-color: transparent;
+    border: 0;
+}
+
+/* seznam nabizenych moznosti (autocopleter) */
+div.adresy_autocompleter {
+    background: #ffffff;
+    z-index: 2;
+    position: absolute;
+}
+
+div.adresy_autocompleter ul {
+    border: 1px solid black;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+div.adresy_autocompleter ul li {
+    margin: 0;
+    padding: 0;
+}
+
+div.adresy_autocompleter ul li.selected {
+    background-color: #ccccff;
+}
+
+/* podbarveni tabulky pokud neni adresa zadana spravne a nebo neni kompletni */
+table.adresy_autocompleter_error{
+    background-color: transparent;
+    border: 0;
+}
+
+/* podbarveni tabulky pokud je adresa zadana dobre */
+table.adresy_autocompleter_ok {
+    background-color: transparent;
+    border: 0;
+}

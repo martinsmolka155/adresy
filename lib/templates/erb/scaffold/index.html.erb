@@ -1,0 +1,29 @@
+<h1><%%= t("listing", :resources => <%= singular_table_name.capitalize %>.model_name.human(:count => 100)) %></h1>
+
+<table>
+  <thead>
+    <tr>
+  <% attributes.each do |attribute| -%>
+      <th><%%= t("activerecord.attributes.<%= singular_table_name %>.<%=attribute.name %>") -%></th>
+  <% end -%>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <%%= content_tag_for(:tr, @<%= plural_table_name %>) do |<%= singular_table_name %>| %>
+  <% attributes.each do |attribute| -%>
+      <td><%%= <%= singular_table_name %>.<%= attribute.name %> %></td>
+  <% end -%>
+      <td><%%= link_to t('show'), <%= singular_table_name %> %></td>
+      <td><%%= link_to t('edit'), edit_<%= singular_table_name %>_path(<%= singular_table_name %>) %></td>
+      <td><%%= link_to t('destroy'), <%= singular_table_name %>, method: :delete, data: { confirm: t('destroy_confirm') } %></td>
+    <%% end %>
+  </tbody>
+</table>
+
+<br />
+
+<%%= link_to t("new", :resource => <%= singular_table_name.capitalize %>.model_name.human ), new_<%= singular_table_name %>_path %>

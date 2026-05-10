@@ -1,0 +1,71 @@
+<h2>Načtení zrušených prvků</h2>
+
+<p>
+  K načtení nových zrušených prvků dochází při pravidelné aktualizaci (každou noc). Všechny takto zrušené prvky evidujeme a jsou přístupné následujícím způsobem:
+</p>
+
+<p>
+  na adrese <b>adresy2.example.com/zrusene_prvky/nacti/rrrr-mm-dd.xml</b> jsou ve formátu xml (viz níže) uvedené prvky tohoto dne + 10ti následujících dnů. Toto omezení je zavedeno z důvodu nepřetěžování serveru velkými objemy přenášených dat.
+</p>
+<br/>
+<table>
+  <tr><th colspan="2">Legenda ke XML</th></tr>
+  <tr><th width="100">Tag</th><th width="350">Popis</th></tr>
+
+  <tr><td><i>zrusene_prvky</i></td><td>hlavní nadprvek</td></tr>
+  <tr><td><i>adresni_mista</i></td><td>nadprvek pro zrušená adresní místa</td></tr>
+  <tr><td><i>adresni_misto</i></td><td>konkrétní zrušený prvek adresního místa</td></tr>
+  <tr><td><i>parcely</i></td><td>nadprvek pro zrušené parcely</td></tr>
+  <tr><td><i>parela</i></td><td>konkrétní zrušený prvek parcely</td></tr>
+  <tr><td><i>stavebni_objekty</i></td><td>nadprvek pro zrušené stavební objekty</td></tr>
+  <tr><td><i>stavebni_objekt</i></td><td>konkrétní zrušený prvek stavebního objektu</td></tr>
+  <tr><td><i>kod</i></td><td>jedinečný kód zrušeného prvku</td></tr>
+  <tr><td><i>datum_zruseni</i></td><td>datum</td></tr>
+</table>
+<br/>
+<h3>Vzor xml:</h3>
+<br/>
+<div><%= '<zrusene_prvky>' %></div>
+<div><%= raw '&nbsp;' * 2 %><%= '<adresni_mista>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '<adresni_misto>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<kod>1213032</kod>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<datum_zruseni>2016-10-14</datum_zruseni>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '</adresni_misto>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '<adresni_misto>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<kod>1213041</kod>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<datum_zruseni>2016-10-14</datum_zruseni>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '</adresni_misto>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '<adresni_misto>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<kod>1213083</kod>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<datum_zruseni>2016-10-14</datum_zruseni>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '</adresni_misto>' %></div>
+<div><%= raw '&nbsp;' * 2 %><%= '</adresni_mista>' %></div>
+<div><%= raw '&nbsp;' * 2 %><%= '<parcely>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '<parcela>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<kod>287975806</kod>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<datum_zruseni>2016-10-14</datum_zruseni>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '</parcela>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '<parcela>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<kod>559912806</kod>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<datum_zruseni>2016-10-14</datum_zruseni>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '</parcela>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '<parcela>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<kod>563934331</kod>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<datum_zruseni>2016-10-14</datum_zruseni>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '</parcela>' %></div>
+<div><%= raw '&nbsp;' * 2 %><%= '</parcely>' %></div>
+<div><%= raw '&nbsp;' * 2 %><%= '<stavebni_objekty>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '<stavebni_objekt>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<kod>1018671</kod>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<datum_zruseni>2016-10-14</datum_zruseni>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '</stavebni_objekt>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '<stavebni_objekt>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<kod>1210777</kod>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<datum_zruseni>2016-10-14</datum_zruseni>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '</stavebni_objekt>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '<stavebni_objekt>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<kod>1210785</kod>' %></div>
+<div><%= raw '&nbsp;' * 6 %><%= '<datum_zruseni>2016-10-14</datum_zruseni>' %></div>
+<div><%= raw '&nbsp;' * 4 %><%= '</stavebni_objekt>' %></div>
+<div><%= raw '&nbsp;' * 2 %><%= '</stavebni_objekty>' %></div>
+<div><%= '</zrusene_prvky>' %></div>

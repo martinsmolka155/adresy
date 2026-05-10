@@ -1,0 +1,21 @@
+# == Schema Information
+#
+# Table name: zrusene_prvky
+#
+#  id            :integer          not null, primary key
+#  typ_prvku     :string(255)
+#  id_prvku      :integer
+#  datum_zruseni :date
+#
+
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  typ_prvku: MyString
+  id_prvku: 1
+  datum_zruseni: 2016-09-27
+
+two:
+  typ_prvku: MyString
+  id_prvku: 1
+  datum_zruseni: 2016-09-27
