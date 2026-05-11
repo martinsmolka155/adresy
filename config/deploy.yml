@@ -1,0 +1,71 @@
+# Name of your application. Used to uniquely configure containers.
+service: adresy2
+
+# Name of the container image.
+image: docker-user/adresy2
+
+drain_timeout: 300
+deploy_timeout: 120
+
+# Deploy to these servers.
+servers:
+  web:
+    hosts:
+      - SERVER-IP-REDACTED
+
+# Configure proxy (kamal-proxy handles routing by host header, no host-port collision with other apps)
+proxy:
+  ssl: false
+  host: adresy2.example.com
+  app_port: 3000
+  response_timeout: 120
+  healthcheck:
+    path: /up
+    timeout: 60
+
+# Credentials for your image host.
+registry:
+  username: docker-user
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+# SSH user (same as all other ORG apps)
+ssh:
+  user: deploy-user
+  port: 22
+
+# Build for amd64 (server is x86_64)
+builder:
+  remote: false
+  arch: amd64
+
+# Environment variables injected into containers
+env:
+  clear:
+    RAILS_ENV: production
+    RAILS_LOG_TO_STDOUT: "true"
+    RAILS_SERVE_STATIC_FILES: "true"
+    DB_HOST: db.example.com
+    DB_NAME: adresy2
+    DB_POOL: "5"
+    DB_ENCODING: utf8mb4
+    LANG: cs_CZ.UTF-8
+    TZ: Europe/Prague
+  secret:
+    - SECRET_KEY_BASE
+    - DB_USERNAME
+    - DB_PASSWORD
+
+# Persistent storage volumes
+volumes:
+  - "/opt/apps/adresy2/shared/storage:/rails/storage"
+
+# Bridge fingerprinted assets between deploys
+asset_path: /rails/public/assets
+
+# Useful aliases
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs -f
+  dbc: app exec --interactive --reuse "bin/rails dbconsole"

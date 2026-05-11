@@ -1,0 +1,23 @@
+default: &default
+  adapter: mysql2
+  encoding: utf8mb4
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: <%= ENV.fetch("ADRESY2_DB_USER") { "root" } %>
+  password: <%= ENV.fetch("ADRESY2_DB_PASSWORD") { "" } %>
+  host: <%= ENV.fetch("ADRESY2_DB_HOST") { "127.0.0.1" } %>
+  port: <%= ENV.fetch("ADRESY2_DB_PORT") { 3306 } %>
+
+development:
+  <<: *default
+  database: <%= ENV.fetch("ADRESY2_DB_NAME") { "adresy2_development" } %>
+
+test:
+  <<: *default
+  database: <%= ENV.fetch("ADRESY2_DB_NAME_TEST") { "adresy2_test" } %>
+
+production:
+  <<: *default
+  host: <%= ENV.fetch("DB_HOST") { "db.example.com" } %>
+  database: <%= ENV.fetch("DB_NAME") { "adresy2" } %>
+  username: <%= ENV.fetch("DB_USERNAME") { "adresy2" } %>
+  password: <%= ENV.fetch("DB_PASSWORD") { "" } %>

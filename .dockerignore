@@ -1,0 +1,48 @@
+# Git
+.git
+.gitignore
+
+# Logs
+log/*
+
+# Temp files
+tmp/*
+
+# Editor directories and files
+.idea
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test files
+spec/
+test/
+features/
+
+# Local config
+.env*
+!.env.example
+config/master.key
+config/credentials/*.key
+
+# Node modules
+node_modules/
+
+# Storage (except .keep files)
+storage/*
+!storage/.keep
+
+# Coverage and QA artifacts
+coverage/
+.playwright-mcp/
+.screenshots/
+
+# Kamal secrets (never in image)
+.kamal/secrets
+
+# Screenshot artifacts
+*.png

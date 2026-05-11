@@ -23,6 +23,9 @@ gem "kaminari", "~> 1.2"
 # Boot speed
 gem "bootsnap", require: false
 
+# Deployment
+gem "kamal", require: false
+
 # Reduces memory footprint of timezone data
 gem "tzinfo-data", platforms: %i[windows jruby]
 
