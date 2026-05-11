@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  # Rails 8 health check (used by Kamal proxy healthcheck)
+  get "up" => "rails/health#show", as: :rails_health_check
+
   resources :zrusene_prvky do
     get "nacti/:datum" => "zrusene_prvky#nacti", on: :collection
   end
