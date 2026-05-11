@@ -35,7 +35,7 @@
 
         config.addParams = (config.addParams != '') ? '&' + config.addParams : '';
 
-        $('<div class="ausu_suggestions_box_parcela"><img src="/assets/autosuggest_arrow.png" /><ul></ul></div>').appendTo('.' + config.className);
+        $('<div class="ausu_suggestions_box_parcela"><ul></ul></div>').appendTo('.' + config.className);
         //alert("DIV apended to class "+config.className);
         $(document).on('mouseover', ".ausu_suggestions_box_parcela > ul li", function () {
             var sel = $(this).parent().find("li[class='selected']").removeClass('selected');
