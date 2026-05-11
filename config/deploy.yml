@@ -59,6 +59,8 @@ env:
 # Persistent storage volumes
 volumes:
   - "/opt/apps/adresy2/shared/storage:/rails/storage"
+  # /rails/data is ephemeral (RUIAN downloads) — bind mount needs sudo for host dir creation,
+  # skipped until ops can chmod /opt/apps/adresy2/shared/data for the deploy user.
 
 # Bridge fingerprinted assets between deploys
 asset_path: /rails/public/assets
