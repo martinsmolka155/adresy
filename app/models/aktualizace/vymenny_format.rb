@@ -121,9 +121,14 @@ class Aktualizace::VymennyFormat
     attempt = 0
     loop do
       resp = begin
-        Net::HTTP.start(uri.host, use_ssl: uri.scheme == 'https') { |http| http.request_get(uri.path) }
-      rescue Net::HTTPRetriableError, Net::HTTPFatalError => e
-        raise_or_retry(e.message, uri, attempt)
+        Net::HTTP.start(uri.host, use_ssl: uri.scheme == 'https',
+                        open_timeout: 30, read_timeout: 120) do |http|
+          http.request_get(uri.path)
+        end
+      rescue Net::HTTPRetriableError, Net::HTTPFatalError,
+             Net::OpenTimeout, Net::ReadTimeout, Errno::ECONNRESET,
+             Errno::ECONNREFUSED, Errno::EHOSTUNREACH, SocketError => e
+        raise_or_retry(e.class.name, uri, attempt)
         attempt += 1
         next
       end
