@@ -133,4 +133,4 @@ app/
 
 ## Licence
 
-Interní projekt ORG.
+[MIT](LICENSE) © Martin Smolka
