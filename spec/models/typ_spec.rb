@@ -83,4 +83,54 @@ RSpec.describe 'Typ class methods', type: :model do
       expect(Typ::Obec.primary_key).to eq('kod')
     end
   end
+
+  describe '#to_insert_row' do
+    subject(:obj) { Typ::Vusc.new }
+
+    it 'returns a hash with :table, :columns, and :quoted_values keys' do
+      row = obj.to_insert_row
+      expect(row).to include(:table, :columns, :quoted_values)
+    end
+
+    it ':table matches the class table_name' do
+      expect(obj.to_insert_row[:table]).to eq('rn_vusc')
+    end
+
+    it ':columns and :quoted_values have equal length' do
+      row = obj.to_insert_row
+      expect(row[:columns].size).to eq(row[:quoted_values].size)
+    end
+
+    it ':columns contains known attribute names as strings' do
+      expect(obj.to_insert_row[:columns]).to include('kod', 'nazev')
+    end
+
+    it ':quoted_values are properly quoted SQL literals' do
+      obj.nazev = "O'Brien"
+      row = obj.to_insert_row
+      idx = row[:columns].index('nazev')
+      # ActiveRecord quote wraps strings in single quotes and escapes interior quotes.
+      expect(row[:quoted_values][idx]).to match(/^'.*'$/)
+    end
+  end
+
+  describe '#to_insert_sql' do
+    subject(:obj) { Typ::Vusc.new }
+
+    it 'generates a REPLACE INTO ... VALUES statement' do
+      sql = obj.to_insert_sql
+      expect(sql).to start_with('REPLACE INTO `rn_vusc`')
+      expect(sql).to include('VALUES')
+    end
+
+    it 'contains the same number of column references as values' do
+      sql = obj.to_insert_sql
+      # Extract column list and values list between the two sets of parentheses.
+      cols_match = sql.match(/\(([^)]+)\) VALUES \(([^)]+)\)/)
+      expect(cols_match).not_to be_nil
+      cols  = cols_match[1].split(',').size
+      vals  = cols_match[2].split(',').size
+      expect(cols).to eq(vals)
+    end
+  end
 end

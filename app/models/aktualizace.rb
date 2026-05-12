@@ -196,10 +196,27 @@ class Aktualizace
     true
   end
 
-  # spusti dotazy ulozene v bufferu
+  # Batch size for multi-row REPLACE INTO statements.
+  # 1000 rows keeps individual packets well under MySQL's default max_allowed_packet (16 MB).
+  INSERT_BATCH_SIZE = 1_000
+
+  # Executes buffered queries. DELETEs run first, per-statement (order matters for FK deps).
+  # INSERTs are grouped by table and dispatched as multi-row REPLACE INTO batches of
+  # INSERT_BATCH_SIZE rows, reducing round-trips from O(n) to O(n/batch_size).
+  #
+  # @queries[:inserts] contains a mix of:
+  #   - Hash structs { table:, columns:, quoted_values: } — produced by Typ#to_insert_row
+  #   - String SQL    "DELETE FROM ..." — produced by Typ#to_delete_self_sql for zanikle prvky
   def spust_dotazy
-    @queries[:deletes].each { |d| ActiveRecord::Base.connection.execute d }
-    @queries[:inserts].each { |i| ActiveRecord::Base.connection.execute i }
+    conn = ActiveRecord::Base.connection
+
+    @queries[:deletes].each { |d| conn.execute(d) }
+
+    # Separate zanikle-prvek DELETEs (SQL strings) from normal insert rows (hashes).
+    delete_sqls, insert_rows = @queries[:inserts].partition { |i| i.is_a?(String) }
+    delete_sqls.each { |d| conn.execute(d) }
+
+    flush_insert_batches(conn, insert_rows)
   end
 
   # rozbali gunzip
@@ -209,5 +226,20 @@ class Aktualizace
 
   def self.unzip(data)
     Zip::File.open(data).entries.first.get_input_stream.read
+  end
+
+  private
+
+  # Groups insert row hashes by target table and flushes them in multi-row REPLACE INTO batches.
+  def flush_insert_batches(conn, insert_rows)
+    insert_rows.group_by { |r| r[:table] }.each do |table, rows|
+      # All rows for the same table share the same column list (schema is static).
+      col_list = rows.first[:columns].map { |c| "`#{c}`" }.join(', ')
+
+      rows.each_slice(INSERT_BATCH_SIZE) do |batch|
+        values_clause = batch.map { |r| "(#{r[:quoted_values].join(', ')})" }.join(', ')
+        conn.execute("REPLACE INTO `#{table}` (#{col_list}) VALUES #{values_clause}")
+      end
+    end
   end
 end
