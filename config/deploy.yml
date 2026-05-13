@@ -16,7 +16,9 @@ servers:
 # Configure proxy (kamal-proxy handles routing by host header, no host-port collision with other apps)
 proxy:
   ssl: false
-  host: adresy2.example.com
+  hosts:
+    - adresy2.example.com
+    - adresy.example.com
   app_port: 3000
   response_timeout: 120
   healthcheck:
