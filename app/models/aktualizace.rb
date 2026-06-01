@@ -37,6 +37,10 @@ class Aktualizace
     puts "[Aktualizace] Nalezeno #{celkem} souboru ke stazeni, " \
          "odhadovana doba: #{hodiny}h #{minuty}min (pri #{delay}s/req)"
 
+    # Ensure download + history dirs exist (fresh containers ship without runtime data dirs).
+    FileUtils.mkdir_p(Nastaveni::Aktualizace.dir)
+    FileUtils.mkdir_p(Nastaveni::Aktualizace.historie_dir)
+
     Aktualizace::VymennyFormat.stahni_soubory_seznam(Nastaveni::Aktualizace.dir, odkazy_souboru, delay: delay)
 
     Aktualizace.new.zpracuj(dry_run: dry_run)
@@ -46,9 +50,10 @@ class Aktualizace
   # dry_run: when true, parses and validates each file but rolls back all DB writes.
   def zpracuj(dry_run: false)
     puts "[Aktualizace] Rezim: #{dry_run ? 'DRY RUN (zadne zmeny v DB)' : 'PRODUKCNI'}"
-    # Drop indexes to speed up bulk inserts; restored in the ensure block regardless.
-    Index.down
     begin
+      # Drop indexes to speed up bulk inserts; restored in the ensure block regardless.
+      # Kept inside begin so a failure mid-drop still triggers Index.up in ensure.
+      Index.down
       d = Nastaveni::Aktualizace.dir
       Dir.glob(["#{d}*.xml.gz", "#{d}*.xml.zip", "#{d}*.xml"]).sort.each do |file|
         start_at = Time.now
