@@ -35,6 +35,9 @@
 /.screenshots/
 /0[0-9]_*.png
 
+# SimpleCov / test coverage output
+/coverage
+
 # /test/fixtures/
 /test/fixtures/.gitkeep
 
