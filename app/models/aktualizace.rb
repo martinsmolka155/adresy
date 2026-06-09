@@ -43,8 +43,66 @@ class Aktualizace
 
     Aktualizace::VymennyFormat.stahni_soubory_seznam(Nastaveni::Aktualizace.dir, odkazy_souboru, delay: delay)
 
-    Aktualizace.new.zpracuj(dry_run: dry_run)
+    vysledek = Aktualizace.new.zpracuj(dry_run: dry_run)
+
+    # Watchdog: po realnem behu over, ze data realne pokrocila na nejnovejsi verzi.
+    # :import_zaostava je tvrde selhani — raise, aby cron skoncil nenulove a bylo to videt.
+    unless dry_run
+      raise '[WATCHDOG] Import dobehl, ale data nepokrocila na nejnovejsi verzi CUZK' \
+        if Aktualizace.zkontroluj_aktualnost == :import_zaostava
+    end
+
+    vysledek
   end
+
+  # Watchdog cerstvosti dat. Vola se po mesicnim behu (a da se spustit samostatne).
+  # Vraci:
+  #   :import_zaostava — CUZK nabizi novejsi mesic nez mame nactenou => realne selhani importu (volajici raisne)
+  #   :zdroj_zaostava  — CUZK nema novejsi, ale nase data jsou starsi nez prah_dni => zaostava zdroj (jen varovani)
+  #   :aktualni        — vse v poradku
+  #   :prazdno         — v DB neni zadna Hlavicka
+  def self.zkontroluj_aktualnost(prah_dni: 40)
+    hlavicka = Typ::Hlavicka.order(datum: :desc).first
+    if hlavicka.nil?
+      nahlas_problem('[WATCHDOG] Zadna Typ::Hlavicka v DB — data nikdy nenactena', error: true)
+      return :prazdno
+    end
+
+    stav_k = hlavicka.datum.to_date
+    stari_dni = (Date.today - stav_k).to_i
+    # CUZK adresar je mesic dne PRED "stav k" (soubor 20260430 v adresari 202604 => Hlavicka 2026-05-01).
+    nas_mesic = (stav_k - 1).strftime('%Y%m')
+
+    nejnovejsi = begin
+      Aktualizace::VymennyFormat.new.nejnovejsi_dostupny_mesic
+    rescue StandardError => e
+      Rails.logger.warn("[WATCHDOG] Nepodarilo se zjistit nejnovejsi mesic z CUZK: #{e.message}")
+      nil
+    end
+
+    if nejnovejsi && nejnovejsi > nas_mesic
+      nahlas_problem("[WATCHDOG] CUZK nabizi novejsi data (#{nejnovejsi}) nez nactena " \
+                     "(#{nas_mesic}, stav k #{stav_k}) — import nenacetl nova data", error: true)
+      :import_zaostava
+    elsif stari_dni > prah_dni
+      nahlas_problem("[WATCHDOG] Data stara #{stari_dni} dni (stav k #{stav_k}), " \
+                     "CUZK nema novejsi (#{nejnovejsi || 'neznamo'}) — zaostava zdroj", error: false)
+      :zdroj_zaostava
+    else
+      puts "[WATCHDOG] OK — data aktualni (stav k #{stav_k}, #{stari_dni} dni, CUZK nejnovejsi #{nejnovejsi})"
+      :aktualni
+    end
+  end
+
+  # Zaloguje problem (ERROR/WARN), posle na STDERR (-> do cron logu) a do Sentry, pokud je aktivni.
+  def self.nahlas_problem(zprava, error:)
+    Rails.logger.public_send(error ? :error : :warn, zprava)
+    warn zprava
+    return unless defined?(Sentry) && Sentry.respond_to?(:capture_message)
+
+    Sentry.capture_message(zprava, level: error ? :error : :warning)
+  end
+  private_class_method :nahlas_problem
 
   # Processes all downloaded VFR files from the aktualizace directory.
   # dry_run: when true, parses and validates each file but rolls back all DB writes.

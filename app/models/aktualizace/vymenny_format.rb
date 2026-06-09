@@ -46,6 +46,12 @@ class Aktualizace::VymennyFormat
     mesice.flat_map { |mesic| linky_pro_mesic(mesic) }
   end
 
+  # Nejnovejsi YYYYMM adresar, ktery CUZK aktualne nabizi (nil kdyz zadny).
+  # Pouziva watchdog k porovnani s nactenou verzi dat.
+  def nejnovejsi_dostupny_mesic
+    dostupne_mesice.last
+  end
+
   # Downloads files from the given list of URLs into uloz_do directory.
   # Streams each file to disk (no full RAM load), skips already-downloaded files,
   # throttles requests by Nastaveni::Aktualizace::REQUEST_DELAY_SECONDS,
