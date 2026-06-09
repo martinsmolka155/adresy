@@ -401,8 +401,9 @@ class Adresa
                            .select("`#{Vusc.table_name}`.`kod` AS `kod_kraje`")
                            .joins(:cast_obce)
                            .joins(:obec)
-                           .joins(:okres)
-                           .joins(:vusc)
+                           # LEFT JOIN: Praha (obec 554782) ma okres_kod NULL, INNER by Prahu zahodil.
+                           .joins("LEFT OUTER JOIN `#{Okres.table_name}` ON `#{Okres.table_name}`.`kod` = `#{Obec.table_name}`.`okres_kod`")
+                           .joins("LEFT OUTER JOIN `#{Vusc.table_name}` ON `#{Vusc.table_name}`.`kod` = `#{Okres.table_name}`.`vusc_kod`")
 
     #sql_adresy = "SELECT `#{Adresa::TABLE_NAME}`.`adresa_kod` AS `kod_adresy`," +
     #    "`#{Objekt::TABLE_NAME}`.`objekt_kod` AS `kod_objektu`," +
@@ -494,8 +495,9 @@ class Adresa
                            .select("`#{Obec.table_name}`.`kod` AS `kod_obce`")
                            .joins(:cast_obce)
                            .joins(:obec)
-                           .joins(:okres)
-                           .joins(:vusc)
+                           # LEFT JOIN: Praha (obec 554782) ma okres_kod NULL, INNER by Prahu zahodil.
+                           .joins("LEFT OUTER JOIN `#{Okres.table_name}` ON `#{Okres.table_name}`.`kod` = `#{Obec.table_name}`.`okres_kod`")
+                           .joins("LEFT OUTER JOIN `#{Vusc.table_name}` ON `#{Vusc.table_name}`.`kod` = `#{Okres.table_name}`.`vusc_kod`")
                            .joins("LEFT JOIN `#{Ulice.table_name}` ON `#{AdresniMisto.table_name}`.`ulice_kod` = `#{Ulice.table_name}`.`kod`")
 
     if cobce_kod
@@ -665,8 +667,9 @@ class Adresa
                             .joins(:stavebni_objekt)
                             .joins(:cast_obce)
                             .joins(:obec)
-                            .joins(:okres)
-                            .joins(:vusc)
+                            # LEFT JOIN: Praha (obec 554782) ma okres_kod NULL, INNER by Prahu zahodil.
+                            .joins("LEFT OUTER JOIN `#{Okres.table_name}` ON `#{Okres.table_name}`.`kod` = `#{Obec.table_name}`.`okres_kod`")
+                            .joins("LEFT OUTER JOIN `#{Vusc.table_name}` ON `#{Vusc.table_name}`.`kod` = `#{Okres.table_name}`.`vusc_kod`")
 
     if nazvy
       sql_dotaz = sql_dotaz.select("IF(`#{AdresniMisto.table_name}`.`cislo_orientacni_pismeno` IS NULL, `#{AdresniMisto.table_name}`.`cislo_orientacni_hodnota`, CONCAT(`#{AdresniMisto.table_name}`.`cislo_orientacni_hodnota`, `#{AdresniMisto.table_name}`.`cislo_orientacni_pismeno`)) AS `cislo_orientacni`")
@@ -768,7 +771,9 @@ class Adresa
         CastObce.select("`#{CastObce.table_name}`.`kod` AS `kod_casti_obce`, `#{Obec.table_name}`.`kod` AS `kod_obce`, `#{Obec.table_name}`.`nazev` AS `nazev_obce`, `#{Okres.table_name}`.`nazev` AS `nazev_okresu`, `#{CastObce.table_name}`.`nazev` AS `nazev_casti_obce`, GROUP_CONCAT(DISTINCT `#{AdresniMisto.table_name}`.`adrp_psc` SEPARATOR ',') AS `psc`") #.order("`#{Obec.table_name}`.nazev")
                 .joins(:adresni_mista)
                 .joins(:obec) #puvodne includes
-                .joins(:okres) #puvodne includes
+                # LEFT JOIN: Praha (obec 554782) ma okres_kod NULL (lezi pres 10 okresu),
+                # INNER JOIN by vsechny radky Prahy zahodil.
+                .joins("LEFT OUTER JOIN `#{Okres.table_name}` ON `#{Okres.table_name}`.`kod` = `#{Obec.table_name}`.`okres_kod`")
                 .where(["`#{CastObce.table_name}`.`kod` IN (?) AND `#{AdresniMisto.table_name}`.`adrp_psc` IS NOT NULL", casti_s_hledanym_psc])
                 .group("`#{CastObce.table_name}`.`nazev`")
 
@@ -793,7 +798,9 @@ class Adresa
                                         .select("`#{Okres.table_name}`.`nazev` AS  `nazev_okresu`")
                                         .joins(:adresni_mista)
                                         .joins(:obec) #puvodne includes
-                                        .joins(:okres) #puvodne includes
+                                        # LEFT JOIN: Praha (obec 554782) ma okres_kod NULL (lezi pres 10 okresu),
+                                        # INNER JOIN by vsechny radky Prahy zahodil.
+                                        .joins("LEFT OUTER JOIN `#{Okres.table_name}` ON `#{Okres.table_name}`.`kod` = `#{Obec.table_name}`.`okres_kod`")
                                         .where(["(`#{Obec.table_name}`.`nazev` LIKE ? OR `#{CastObce.table_name}`.`nazev` LIKE ? )", obec + '%', obec + '%'])
       unless cast_obce.blank?
         casti_obce_se_vsema_psc = casti_obce_se_vsema_psc.where(["( `#{CastObce.table_name}`.`nazev` LIKE ? ) ", cast_obce + '%'])
@@ -810,7 +817,8 @@ class Adresa
                        .select('NULL AS `kod_casti_obce`')
                        .select('NULL AS `nazev_casti_obce`')
                        .select('NULL AS `psc`')
-                       .joins(:okres)
+                       # LEFT JOIN: Praha ma okres_kod NULL, INNER JOIN by Prahu vynechal.
+                       .left_outer_joins(:okres)
                        .where("`#{Obec.table_name}`.`nazev` LIKE ? ", obec + '%')
       else
         jen_obce = []

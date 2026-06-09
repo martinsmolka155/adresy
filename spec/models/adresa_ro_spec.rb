@@ -105,4 +105,27 @@ describe 'Konkrétní adresy na ostré db' do
     a.cislo_orientacni.should == ""
   end
 
+  # Regrese: Praha (obec 554782) ma v RUIANu okres_kod NULL (lezi pres 10 okresu).
+  # INNER JOIN na okres/vusc by vsechny radky Prahy zahodil -> naseptavac obce
+  # vracel prazdno a vyber adresy se neresil. Joins musi byt LEFT OUTER.
+  describe 'obec s NULL okres_kod (Praha)' do
+    before :each do
+      zaloz_adresu('Hlavní město Praha', 'Hlavní město Praha', 'Praha', 'Žižkov', 'Husitská', 1, nil, '', 13000, 90000001, 1)
+      @obec1.update_column(:okres_kod, nil)
+    end
+
+    it 'naseptavac obce najde Prahu i bez okresu' do
+      vysledek = Adresa.new.autocompleter(1, 'Praha', nil, 10)
+      vysledek.map { |r| r['nazev_obce'] }.should include('Praha')
+    end
+
+    it 'pro_kod vrati prazskou adresu (okres nil) bez vypadku' do
+      a = Adresa.pro_kod(90000001)
+      a.should_not be_nil
+      a.obec.should == 'Praha'
+      a.cast_obce.should == 'Žižkov'
+      a.okres.should be_nil
+    end
+  end
+
 end
