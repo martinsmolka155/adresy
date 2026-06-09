@@ -18,6 +18,9 @@ class Nastaveni
           'global' => [:marshal_dump=, :nespravne_udaje=],
           Typ::Hlavicka.name => [:metadata=, :platnost_dat_k=],
           Typ::Obec.name => [:nuts_lau=],
+          # rn_orp nema okres sloupec (ORP patri pod VUSC/kraj, ne okres) — VFR ten element
+          # presto posila, takze ho vedome ignorujeme misto 410x spolknuteho NoMethodError.
+          Typ::Orp.name => [:okres=],
           Typ::ZpusobOchranyPozemku.name => [:typ_ochrany_kod=],
           Typ::ZpusobOchranyObjektu.name => [:typ_ochrany_kod=]
       };
