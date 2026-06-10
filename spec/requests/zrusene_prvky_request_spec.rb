@@ -38,6 +38,11 @@ RSpec.describe 'ZrusenePrvkyController', type: :request do
       get '/zrusene_prvky/nacti/2020-01-01.xml'
       expect(response).to have_http_status(200)
     end
+
+    it 'returns 400 for a malformed date instead of crashing' do
+      get '/zrusene_prvky/nacti/foobar.json'
+      expect(response).to have_http_status(400)
+    end
   end
 
   # ----------------------------------------------------------------

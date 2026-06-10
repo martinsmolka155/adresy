@@ -37,7 +37,6 @@ class ZrusenePrvkyController < ApplicationController
 
   def nacti
     od_data = params[:datum].to_date
-    od_data = Date.today if od_data.blank?
     @zrusena_am = ZrusenyPrvek.typ_am.between_10_dni(od_data)
     @zrusena_pa = ZrusenyPrvek.typ_pa.between_10_dni(od_data)
     @zrusena_so = ZrusenyPrvek.typ_so.between_10_dni(od_data)
@@ -46,6 +45,8 @@ class ZrusenePrvkyController < ApplicationController
       format.xml {}
       format.json { render json: { "zrusene_adresni_mista" => @zrusena_am, "zrusene_parcely" => @zrusena_pa, "zrusene_stavebni_objekty" => @zrusena_so } }
     end
+  rescue ArgumentError
+    head :bad_request
   end
 
   def help

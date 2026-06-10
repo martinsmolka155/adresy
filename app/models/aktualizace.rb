@@ -125,8 +125,6 @@ class Aktualizace
         puts " in #{(Time.now - start_at).round(3)}secs" \
              " (#{@queries[:inserts].size} inserts, #{@queries[:deletes].size} deletes)"
       end
-    rescue StandardError => e
-      raise e
     ensure
       Index.up
     end
