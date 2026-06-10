@@ -6,9 +6,9 @@ Rails.application.configure do
   config.consider_all_requests_local = false
   config.action_controller.perform_caching = true
 
-  # App is reached via multiple hostnames (adresy2.example.com via nginx-ssl,
-  # SERVER-IP-REDACTED:8086 via port-forward). Port-forward rewrites Host header,
-  # so browser Origin won't match Rails' base_url. CSRF token check still active.
+  # App is reached via multiple hostnames (public DNS via nginx-ssl, plus a
+  # direct host:port port-forward). The port-forward rewrites the Host header,
+  # so the browser Origin won't match Rails' base_url. CSRF token check still active.
   config.action_controller.forgery_protection_origin_check = false
 
   config.public_file_server.enabled = ENV["RAILS_SERVE_STATIC_FILES"].present?

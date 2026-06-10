@@ -17,7 +17,7 @@ test:
 
 production:
   <<: *default
-  host: <%= ENV.fetch("DB_HOST") { "db.example.com" } %>
+  host: <%= ENV.fetch("DB_HOST") { "localhost" } %>
   database: <%= ENV.fetch("DB_NAME") { "adresy2" } %>
   username: <%= ENV.fetch("DB_USERNAME") { "adresy2" } %>
   password: <%= ENV.fetch("DB_PASSWORD") { "" } %>

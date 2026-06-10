@@ -77,21 +77,24 @@ Optimalizace: raw SQL přes `STRAIGHT_JOIN` nutí MySQL začít od selektivněj�
 
 ## Deploy (Kamal 2)
 
-Konfigurace v `config/deploy.yml`:
-- Server: `SERVER-IP-REDACTED` (SSH user `deploy-user`)
-- Image: Docker Hub `docker-user/adresy2`
-- Routing přes `kamal-proxy` (host `adresy2.example.com`) za frontendovým `nginx-ssl`
-- Port-forward na `:8086` pro přístup bez DNS
+Konfigurace v `config/deploy.yml`. Reálné hodnoty (server, hostnames, Docker
+účet, SSH user, DB host) nejsou v repu — jsou v gitignorovaném `.kamal/secrets`
+a do deploy.yml se dosazují přes `<%= ENV.fetch(...) %>`. Šablona: `.kamal/secrets.example`.
+
+- Server: `ENV["DEPLOY_HOST"]` (SSH user `ENV["DEPLOY_SSH_USER"]`)
+- Image: Docker Hub `ENV["DOCKER_IMAGE"]`
+- Routing přes `kamal-proxy` (host `ENV["PROXY_HOST"]`) za frontendovým reverse proxy
 
 ```bash
-bundle exec kamal deploy              # build, push, deploy
-bundle exec kamal app logs -f         # sledovat
-bundle exec kamal console             # Rails console
+cp .kamal/secrets.example .kamal/secrets   # vyplň reálné hodnoty
+bundle exec kamal deploy                   # build, push, deploy
+bundle exec kamal app logs -f              # sledovat
+bundle exec kamal console                  # Rails console
 ```
 
 Automatický měsíční sync je nastavený jako cron na produkčním serveru (`6. den měsíce 02:00 UTC`):
 ```
-0 2 6 * * /home/deploy-user/adresy2_cron_wrapper.sh "Aktualizace.aktualizuj"
+0 2 6 * * /path/to/adresy2_cron_wrapper.sh "Aktualizace.aktualizuj"
 ```
 
 ## Známá omezení / follow-up
