@@ -15,7 +15,7 @@ module AjaxParcelyHelper
   #helper: nezbytnosti_pro_naseptavac
   def vloz_parcelu_jq(id)
 
-    eval("parcela = @" + id)  #napr: @parcela_nem
+    parcela = instance_variable_get("@#{id}")  #napr: @parcela_nem
     parcela = Parcela.new if parcela.blank?
 
     #nastavime kod parcely do formulare, pokud ho ma

@@ -14,9 +14,7 @@ module AjaxAdresyHelper
   #je potreba pred prvnim pouzitim vlozit nezbytnosti pro pouziti naseptavace
   #helper: nezbytnosti_pro_naseptavac
   def vloz_adresu_jq3(id)
-    # @temp = nil
-    # instance_variable_set("@temp", "@#{id}")
-    eval("adresa = @" + id)  #napr: @adresa_nem
+    adresa = instance_variable_get("@#{id}")  #napr: @adresa_nem
     adresa = Adresa.new if adresa.blank?
     #    puts("vloz_adresu_jq3(#{id}, #{path})")
     #    puts("ADRESA[#{id}]: #{(adresa)}")

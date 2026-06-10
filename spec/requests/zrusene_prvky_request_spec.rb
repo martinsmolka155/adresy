@@ -39,4 +39,19 @@ RSpec.describe 'ZrusenePrvkyController', type: :request do
       expect(response).to have_http_status(200)
     end
   end
+
+  # ----------------------------------------------------------------
+  # Create — id_prvku must be persisted from the form
+  # ----------------------------------------------------------------
+  describe 'POST /zrusene_prvky' do
+    it 'persists id_prvku submitted in the form' do
+      expect {
+        post '/zrusene_prvky', params: { zruseny_prvek: {
+          typ_prvku: 'Typ::AdresniMisto', id_prvku: 123456, datum_zruseni: '2020-01-01'
+        } }
+      }.to change(ZrusenyPrvek, :count).by(1)
+
+      expect(ZrusenyPrvek.last.id_prvku).to eq(123456)
+    end
+  end
 end

@@ -75,7 +75,7 @@ class ZrusenePrvkyController < ApplicationController
 
   def zruseny_prvek_params
     zruseny_prvek_params = params[:zruseny_prvek]
-    zruseny_prvek_params ? zruseny_prvek_params.permit(:typ_prvku, :id_prvkum, :datum_zruseni) : {}
+    zruseny_prvek_params ? zruseny_prvek_params.permit(:typ_prvku, :id_prvku, :datum_zruseni) : {}
   end
 
   def zruseny_prvek_scope
